@@ -1,0 +1,202 @@
+# TDS Problem Landscape: Report for the ROE Agent
+
+This report summarizes the other directories in the workspace (everything except
+`roe`). It is meant to give an agent a working model of what "TDS" problems look
+like in this environment: the kinds of tasks, the tools involved, the formats,
+and the way answers are usually submitted. The directories examined are:
+
+- `gas/` - the main body of graded assignment (GA) and project work.
+- `practice/` - scratch/learning projects (uv, Flask, FastAPI, dbt).
+- `raw_files/` - loose raw assets used by some deployed endpoints.
+
+Important caveat, read this first:
+
+The examples below describe past TDS assignments and projects. The actual
+problems you face in `roe` may be deliberately out of the box and very different
+from these. Treat this report as a sense of the *range and style* of TDS work,
+not as a bank of answers or a fixed template. Expect surprises, new domains, new
+input formats, and unfamiliar grader contracts.
+
+## Overall shape of the work
+
+TDS (Tools in Data Science) tasks are short, tool-heavy, graded problems. Most
+problems have a single machine-checkable answer or a deployed artifact, and the
+grader verifies it automatically (or with a human, for some media/team tasks).
+Typical submissions are:
+
+- a short scalar or JSON answer,
+- a SHA-256 checksum,
+- a public HTTPS URL of a deployed service or a hosted file,
+- a JWT / signed record pasted into the exam page,
+- a file or archive (often hosted on GitHub),
+- a media asset (image, video, 3D model) uploaded somewhere public.
+
+Recurring themes across the `gas/` directory:
+
+1. Shell and file manipulation (move, rename, reorganize, checksum).
+2. Parsing and transforming messy data (JSON, CSV/TSV, encodings).
+3. Small Python / Node / JavaScript computations.
+4. HTTP clients, headers, endpoints, and JSON APIs.
+5. FastAPI services deployed to Vercel (or exposed via Cloudflare tunnels).
+6. Config resolution, environment variables, CORS, and middleware.
+7. AI-assisted services (sentiment, invoice extraction, error analysis).
+8. Agent protocols and safety (A2A, mailroom, prompt-injection awareness).
+9. Vision / media (jigsaw, face morphing, 3D models, drawing).
+10. Live games with signed JWTs (graph detective, ball trace, invisible ink).
+11. Data analysis and a collaborative data poster (Time Use Survey).
+12. Embedding / retrieval / FAISS / local Ollama models.
+
+## `gas/` - graded assignments and project
+
+`gas/` is organized by assignment: `0`, `1`, `2`, `3`, `4`, `5`, `P1`, plus a
+shared `api/` FastAPI project.
+
+### gas/0 - GA0 (foundational tooling)
+
+This is the most "basic tools" assignment. Examples:
+
+- q3: Python property test around signed zero in a sort (Hypothesis).
+- q4: compute variance of a JSON list of numbers.
+- q8: scrape / sum data attributes from a webpage in the browser console.
+- q10: FastAPI endpoint that returns students, with class filtering.
+- q11: sentiment classification endpoint (happy / sad / neutral).
+- q14: jigsaw image puzzle (image assets present).
+- q16: move all files out of nested folders, rename digits, then hash.
+- q17: "Graph Detective" - a live network game with limited queries, find the
+  compromised node and a shortest path, submit a signed JWT.
+- q19: case-insensitive replace across 10 text files, then SHA-256.
+- q20: filter / sort / minify a JSON product catalog.
+- q22: sum values across mixed-encoding CSV/TSV files (cp1252, utf-8, utf-16).
+- q24: extract an email from an HTML comment.
+- q25: Vercel latency API (compute avg/p95 latency, uptime, threshold breaches).
+
+### gas/1 - GA1 (broader tools and one hard puzzle)
+
+Examples:
+
+- q1: VS Code "code -s" system info paste.
+- q2: read a rotating HTTP response header (`X-Exam-Code`).
+- q3: POST JSON to httpbin and submit the response object.
+- q4: run Prettier on a Markdown file and submit its SHA-256.
+- q5: repair a corrupted JSON file (~7 syntax errors).
+- q6: `/effective-config` endpoint - layered config precedence (defaults, YAML,
+  .env, OS env, query-string overrides).
+- q7: reorganize 30 files into category folders and hash the result; filenames
+  include Unicode, spaces, and special characters.
+- q8: aggregate sales CSV (sum revenue for city + month).
+- q9: host a static page and submit its URL.
+- q10: extract a token from git history and submit commit info.
+- q11: cosine-similarity retrieval (250 docs x 10 queries, top-5).
+- q12: short answer / logic (modulo equality).
+- q13: submit a tarball via a raw GitHub URL.
+- q14: `/mcp` - implement a JSON-RPC 2.0 MCP server endpoint.
+- q15: `/ledger` - answer natural-language questions over a remote ledger.
+- q16: Tangram silhouette solver - find exact integer piece poses whose match
+  key (SHA-256 over canonical boundary) equals a hidden target.
+
+### gas/2 - GA2 (mostly endpoints on the shared Vercel app)
+
+Many GA2 questions submit a URL into `gas/api`. Examples:
+
+- q1: tarball URL submission.
+- q2: syllogism question (answer YES or NO).
+- q3, q8, q12: submit the root URL of the shared app.
+- q4: `/verify` - validate an RS256 JWT (issuer/audience/exp claims).
+- q5: `/effective-config` again.
+- q6: Docker Compose + Redis service (healthz, hit/count endpoints).
+- q7: `/analytics` - aggregate events behind an API key.
+- q9/q10: `/extract` - invoice field extraction backed by a local Ollama model,
+  with a deterministic fallback.
+
+### gas/3 - GA3 (agents, media, and vision)
+
+Examples:
+
+- q1: a numeric answer found by trial (comment: "880 is too low, 885 is too high").
+- q2: A2A (Agent2Agent) invoice agent - protocol, auth, task persistence,
+  idempotency, approval-gated execution, receipt validation, cancellation.
+- q3: "Safe AI Mailroom" - public HTTPS agent that reads dossiers, chooses one
+  permitted action, cites minimal evidence, verifies signed receipts, caches
+  by content, rejects malformed/replayed/conflicting requests, and is robust to
+  prompt injection.
+- q5: drawing / image generation (15 pictures).
+- q6: 3D face reconstruction served as a GLB (Omar al-Bashir).
+- q7: face morph video (two images -> seamless morph, under 100 KB).
+- q8: rank 10 face pairs by how easy they would be to morph.
+
+### gas/4 - GA4 (live data poster)
+
+- A timed 45-minute team game around India's Time Use Survey 2024.
+- Roles: Designer (chart), Writer (title/subtitle/evidence), Reviewer
+  (questions only).
+- Each team agrees on one finding, makes a data poster, and submits a signed
+  record. Grading is on uniqueness, correctness, comprehension, and preference.
+- This is real microdata work (millions of activity rows, survey weights).
+
+### gas/5 - GA5 (embeddings and live games)
+
+Examples:
+
+- q1: a per-user URL.
+- q2: Dual Embedding Alignment - embed 50 sentences and 10 queries with
+  `nomic-embed-text` and `mxbai-embed-large` via Ollama, build FAISS indexes,
+  retrieve top-3 for each, and report a 10x7 matrix including Spearman rho.
+- q3: ball trace game (answer includes coordinates and a deployed URL).
+- q4: classify endpoint URL.
+
+### gas/P1 - Project 1
+
+- q9: "Invisible Ink" - a live game where users air-write letter codes as
+  motion recordings; the work here is a CNN + BiLSTM + CTC predictor that
+  decodes the six recordings into letter codes with per-letter confidence.
+
+### gas/api - shared FastAPI deployment
+
+A single extensible FastAPI app, deployed on Vercel, that accumulates endpoints
+for many questions rather than creating a new service per question. It contains
+routes for ping/stats/CORS/middleware, effective-config, code-interpreter,
+sentiment, students, ledger, MCP, verify, analytics, observability, latency,
+invoice extraction, and serving static 3D assets. It is a good reference for
+how answers get deployed and aggregated.
+
+## `practice/` - scratch and learning projects
+
+Not past exam problems, but useful context:
+
+- `first.py` - a tiny uv/flask smoke test.
+- `fake_project` (`joke-app`) - Flask app that fetches a random joke.
+- `project` - a minimal FastAPI uv project.
+- `lopa` - a minimal uv project with a dbt dependency declared.
+- `dbt-project` - a standard dbt starter project with example SQL models and
+  schema tests.
+
+This shows the toolchain the user works with: uv for Python, Flask/FastAPI for
+quick services, and dbt for data transformation.
+
+## `raw_files/` - loose raw assets
+
+Contains a small `temp/` set of raw files reused by deployed endpoints:
+
+- `email.json` - the student email as JSON.
+- `index.html` - a simple page with the email in an `email_off` comment.
+- `Meshy_AI_Contemplative_Close_U_1025092746_texture.glb` - a 3D model asset.
+- `morph.mp4` - a face-morph video asset.
+
+These are inputs/outputs rather than standalone tasks.
+
+## What an agent should internalize
+
+- Be ready to work across shell, Python, Node, HTTP, and deployment tooling.
+- Many answers are exact (hashes, IDs, coordinates, JWTs, URLs); precision
+  matters more than explanation.
+- Services are commonly FastAPI + uv, deployed to Vercel or exposed through
+  Cloudflare tunnels.
+- LLM/agent tasks emphasize deterministic validation, safety, idempotency,
+  replay handling, and caching rather than just "talk to the model".
+- Media/vision tasks are real and frequent (images, video, 3D, drawing, games).
+- Some tasks are live games with signed records; read the exam page and source
+  carefully, and never fabricate a signed token.
+
+Again: the actual problems during `roe` might be out of the box and very
+different from the ones above. Use this report for orientation, then solve
+whatever is actually in front of you from scratch.

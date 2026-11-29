@@ -1,0 +1,40 @@
+# ROE Exam Solvers
+
+This directory holds solvers for the questions in the online ROE exam for the
+TDS (Tools in Data Science) course in the IIT Madras BS in Data Science program.
+
+Exam link: https://exam.sanand.workers.dev/tds-2026-09-roe
+
+## Layout
+
+Each question gets its own independent directory. Inside it, put:
+
+- the solver itself — code, a small codebase, or a direct `answer.txt`; and
+- a `how_to.txt` with a very concise walkthrough of how to use the solver to
+  get the answer and if possible, a run.sh to directly run the solver to get the answer. Keep 'how_to.txt' short and to the point, not verbose.
+- if the solution needs to be an api endpoint, implement the endpoint in the common fastapi present at /api and expose the url online using simple cloudflared tunneling.
+
+## Goals for each solver
+
+1. **Solve my problem first.** The solver's primary job is to produce the
+   answer for the problem as given to me.
+2. **Generalize when possible.** If the solution can be made reusable, other
+   students with different (but equivalent) problem data should be able to use
+   it with minimal effort.
+
+Example: suppose q2 is a data-processing question where students download a
+`data.csv` from the exam page and process it with pandas. A Python script
+solving it should generalize — another student should be able to download the
+script, drop their own `data.csv` next to it, run it, and get their answer.
+
+Counter-example: if q3 is vague and the exact data or problem statement can vary
+from student to student, then just solve it for me and write an
+`agent_prompt.txt` instead of a `how_to.txt`. Other students can feed that
+prompt to their own agents to build their own specific solvers.
+
+## Other notes
+
+- If hacking the site is possible and useful, it is recommended to do so.
+- Be creative where it helps: for some problems, code that returns answers might not be enough — like if Im required to solve it myself using a GUI made by the examiners, if you as an agent cant do it for me, suggest me what you could help me with. For example, in a problem where students had to explore a GUI maze on a website and solve tasks, my peers made things like a js script to put in console of the site to get a floating controller to control the game and the controller had some buttons like autmoatic exploration and copy task (tasks were text based questions, we fed them to llms to get answers manually). 
+- peer_codebases directory contains some codebases recently made by my peers that might prove to be useful for the ROE
+- report.txt contains an analysis of what kinds of problems TDS exams can have. 

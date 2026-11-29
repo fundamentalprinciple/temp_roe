@@ -1,0 +1,5 @@
+.venv/
+.aws/
+.freebuff/
+__pycache__/
+*.pyc
