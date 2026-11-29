@@ -13,6 +13,8 @@ Each question gets its own independent directory. Inside it, put:
 - a `how_to.txt` with a very concise walkthrough of how to use the solver to
   get the answer and if possible, a run.sh to directly run the solver to get the answer. Keep 'how_to.txt' short and to the point, not verbose.
 - if the solution needs to be an api endpoint, implement the endpoint in the common fastapi present at /api and expose the url online using simple cloudflared tunneling.
+- I will copy paste the questions text in agent sessions when the exam starts, and I will download and put the data or any file/media in the solver directories. Since you have the exam link, if it is possible to read the questions yourself from the exam site, you can try it.
+- the exam site's source files might be accessible and may reveal some hidden useful info
 
 ## Goals for each solver
 
